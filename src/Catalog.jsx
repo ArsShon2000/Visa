@@ -1,9 +1,20 @@
 import React, { useState } from 'react'
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Globe2, MapPin, Search, BriefcaseBusiness } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, MapPin, Search, BriefcaseBusiness } from 'lucide-react'
 import { countries } from './data'
 
 export function CityPhoto({ photo }) {
-  return <div className="city" style={{backgroundPosition: [0.5,50,99.5][photo%3] + '% ' + (photo < 3 ? '1%' : '99%')}}/>
+  const original = photo < 6
+  const index = original ? photo : (photo - 6) % 9
+  const sheet = original ? 'cities' : 'destinations-' + Math.floor((photo - 6) / 9)
+  const positions = [0.5, 50, 99.5]
+  const x = positions[index % 3]
+  const y = original ? (index < 3 ? 1 : 99) : positions[Math.floor(index / 3)]
+  return <div className="city" aria-hidden="true" style={{
+    backgroundImage: 'url(/' + sheet + '.jpg)',
+    aspectRatio: original ? '1.34' : '1.5',
+    backgroundSize: original ? '302% 202%' : '303% 303%',
+    backgroundPosition: x + '% ' + y + '%'
+  }}/>
 }
 
 function Choice({ icon: Icon, label, children }) {
@@ -37,9 +48,9 @@ export function Calculator({ open }) {
 
 function CountryCard({ country, open }) {
   const {name, price, photo} = country
-  return <button className={photo === undefined ? 'country row' : 'country picture'}
+  return <button className="country picture"
       onClick={() => open({topic: 'Виза · ' + name, price})}>
-    {photo !== undefined ? <CityPhoto photo={photo}/> : <Globe2/>}
+    <CityPhoto photo={photo}/>
     <span><strong>{name}</strong>{price}</span><i><ArrowUpRight/></i>
   </button>
 }
@@ -50,7 +61,7 @@ export function Catalog({ open }) {
   const term = query.toLowerCase().trim()
   const list = countries.filter(c => term
     ? (c.name + (c.name === 'Великобритания' ? ' Англия' : c.name === 'США' ? ' Америка' : '')).toLowerCase().includes(term)
-    : region === 'Все страны' || (region === 'Популярные' ? c.photo !== undefined : c.region === region))
+    : region === 'Все страны' || (region === 'Популярные' ? c.popular : c.region === region))
   return <section className="container section" id="prices">
     <div className="between"><h2>Страны и цены</h2>
       <label className="search"><Search size={19}/><input type="search" aria-label="Поиск страны" placeholder="Найти страну" value={query} onChange={e=>setQuery(e.target.value)}/></label>

@@ -68,13 +68,12 @@ nav a:hover, .phone:hover { color:$blue }
   }
 }
 .grid,.pair,.questions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
-.city { background:url('/cities.jpg') no-repeat; background-size:302% 202%; aspect-ratio:1.34 }
+.city { background-repeat:no-repeat; aspect-ratio:1.34 }
 .country { position:relative; text-align:left; overflow:hidden; border-radius:18px; display:flex; align-items:center; gap:14px; padding:22px;
   i { margin-left:auto; border-radius:50%; width:40px; height:40px; display:grid; place-items:center; background:#e5f6fa; color:$blue; flex-shrink:0 }
   strong { font-size:21px; display:block; font-weight:800 }
   &:hover i { background:$gold; color:$navy }
 }
-.row { border:1px solid $line; >svg { color:$blue } }
 .picture { aspect-ratio:1.67; align-items:end; color:white; isolation:isolate; background:$navy;
   .city { position:absolute; width:100%; left:0; top:50%; transform:translateY(-50%); z-index:-2; transition:scale .35s; transform-origin:50% 0 }
   &::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 25%,#061930ed); z-index:-1 }
@@ -147,7 +146,6 @@ dialog { color:$navy; width:min(94%,490px); max-height:92dvh; border:none; paddi
   .choice { padding:0 12px; select { font-size:14px } }
   .calculator { padding:24px 16px; .btn { padding-inline:16px; gap:9px } }
   .country { padding:17px; gap:9px }
-  .row > svg { display:none }
 }
 @media(max-width:990px) {
   .hero { background-position:58% 50% }
