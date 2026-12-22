@@ -6,6 +6,7 @@ import '@fontsource-variable/manrope'
 import './styles.scss'
 import { navigation, address, mapUrl, tel, phone, socials, programs, jobs, documents, reviews, faq } from './data'
 import { Calculator, Catalog, CityPhoto } from './Catalog'
+import Questionnaire from './Questionnaire'
 import LeadDialog from './LeadDialog'
 
 function Brand() {
@@ -21,7 +22,10 @@ function Header() {
     <div className="container header">
       <Brand/>
       <nav className={menu ? 'visible' : ''}>{navigation.map(([id, label]) =>
-        <a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}</nav>
+        <a key={id} href={'#'+id} onClick={()=>{
+          setMenu(false)
+          if (id === 'questionnaire') document.querySelector('#questionnaire details').open = true
+        }}>{label}</a>)}</nav>
       <a className="phone" href={tel}><Phone size={18} fill="currentColor"/>{phone}</a>
       <button className="menu" aria-expanded={menu} aria-label="Меню" onClick={()=>setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
     </div>
@@ -85,19 +89,31 @@ function Documents({ open }) {
   </section>
 }
 
-function Vacancy({ title, description, open }) {
+function Vacancy({ job }) {
+  const { title, city, pay, summary, details } = job
+  const message = 'Здравствуйте! Хочу откликнуться на вакансию «' + title + '» (' + city + '). Мой опыт: '
   return <article className="vacancy">
-    <h3>{title}</h3><p>{description}</p>
-    <button className="link" onClick={()=>open({ topic:'Отклик · ' + title, job:true })}>Откликнуться <ArrowUpRight/></button>
+    <div><small>{city}</small><h3>{title}</h3></div>
+    <div><strong>{pay}</strong><p>{summary}</p>
+      <details><summary>Условия работы <Plus size={18}/></summary>
+        {details.map(line => <p key={line}>{line}</p>)}
+      </details>
+    </div>
+    <a className="link" href={'https://wa.me/' + tel.replace(/\D/g,'') + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">Откликнуться <ArrowUpRight/></a>
   </article>
 }
 
-function Jobs({ open }) {
+function Jobs() {
   return <div className="tint"><section id="jobs" className="container section">
     <h2>Работа за границей</h2>
-    <p>Строительные вакансии. Укажите свой опыт в отклике, чтобы уточнить доступные страны, зарплату и условия проживания.</p>
-    <div className="vacancies">{jobs.map(([title,description])=>
-      <Vacancy key={title} title={title} description={description} open={open}/>)}</div>
+    <p>Выберите вакансию и отправьте отклик в WhatsApp. Расскажите о своём опыте и укажите, когда сможете приступить к работе.</p>
+    <div className="vacancies">{jobs.map(job => <Vacancy key={job.title + job.city} job={job}/>)}</div>
+    <aside className="terms">
+      <h3>Общие условия работы в Польше</h3>
+      <p>Минимальный срок работы — 2 месяца. За досрочное увольнение предусмотрен штраф 500 zł. Смены назначает работодатель. Стоимость проживания и медосмотра удерживают из зарплаты.</p>
+      <strong>Услуги центра — 100 000 ₸</strong>
+      <p>Разрешение на работу стоит 400–500 zł. Консульский сбор и другие расходы оплачиваются отдельно.</p>
+    </aside>
   </section></div>
 }
 
@@ -146,7 +162,8 @@ function App() {
       <Catalog open={open}/>
       <Services open={open}/>
       <Documents open={open}/>
-      <Jobs open={open}/>
+      <Questionnaire/>
+      <Jobs/>
       <Reviews/>
       <Questions open={open}/>
     </main>

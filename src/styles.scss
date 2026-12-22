@@ -201,3 +201,51 @@ dialog { color:$navy; width:min(94%,490px); max-height:92dvh; border:none; paddi
   html { scroll-behavior:auto }
   * { transition:none !important }
 }
+
+nav { gap:clamp(10px,1.12vw,18px); font-size:13px }
+nav a[href="#questionnaire"] { color:$blue; font-weight:800 }
+.vacancy {
+  align-items:start;
+  small { display:block; font-weight:800; color:$blue; margin-bottom:7px }
+  p { margin-top:7px }
+  details { padding:10px 0 0; border:0 }
+  summary { font-size:15px; color:$blue; width:fit-content }
+}
+.terms { padding:clamp(18px,3vw,38px); border:1px solid $line; border-radius:20px; background:white;
+  p:last-child { margin-bottom:0 }
+}
+#questionnaire { margin-bottom:54px }
+#questionnaire .terms { background:$soft }
+.survey { border:0; padding:0;
+  summary { color:white; background:$blue; width:fit-content; padding:13px 20px; border-radius:12px; font-size:16px }
+  &[open] summary svg { transform:none }
+  section { margin:26px 0; break-inside:avoid }
+  h3 { font-size:21px }
+  .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 22px; margin-top:16px }
+  label,legend { font-size:14px; font-weight:700 }
+  label { display:flex; flex-direction:column; justify-content:end; gap:6px; min-width:0 }
+  input,select { background:white; width:100%; min-width:0; border:1px solid #bfced7; border-radius:9px; font-size:16px; padding:10px }
+  fieldset { border:none; padding:0; margin:0; min-width:0 }
+  fieldset label { display:inline-flex; flex-direction:row; margin:5px 14px 0 0; align-items:center; font-weight:500 }
+  input[type=checkbox] { width:17px; height:17px; accent-color:$blue }
+}
+.paper { display:none }
+@media(max-width:720px) {
+  .survey .fields { grid-template-columns:1fr }
+  .terms h2 { font-size:27px }
+}
+@media print {
+  body:has(.survey[open]) {
+    header,footer,main > :not(#questionnaire),#questionnaire .terms > :not(.survey),summary,.btn,.survey input:not([type=checkbox]),.survey select { display:none }
+    #questionnaire,.terms { width:100%; margin:0; padding:0; background:white; border:none }
+    .paper { display:block; overflow-wrap:anywhere; font-weight:500 }
+    .survey {
+      section { margin:12pt 0 }
+      .fields { grid-template-columns:1fr 1fr; gap:6pt 15pt; margin-top:7pt }
+      h2 { font-size:16pt }
+      h3 { font-size:12pt }
+      p,label,legend { display:block; font-size:10pt; line-height:1.35; margin:3pt 0 }
+      fieldset label { display:inline-flex }
+    }
+  }
+}
