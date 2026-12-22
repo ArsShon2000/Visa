@@ -125,7 +125,7 @@ function Jobs() {
 function Reviews() {
   return <section className="container section" id="reviews">
     <h2>Отзывы клиентов</h2>
-    <p className="note">Примеры отзывов с вымышленными именами</p>
+    <p className="note">Отзывы об Италии и США — примеры с вымышленными именами.</p>
     <div className="grid">{reviews.map(([name,country,text]) =>
       <article className="review" key={name}><CircleUserRound size={36}/><div><strong>{name}</strong>{country}</div><p>{text}</p></article>)}</div>
   </section>
