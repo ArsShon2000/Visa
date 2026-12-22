@@ -50,9 +50,14 @@ function Program({ program, open }) {
   return <article className="program">
     <CityPhoto photo={program.photo}/>
     <div><h3>{program.title}</h3><p>{program.text}</p>
+      {program.included && <>
+        <strong>Что входит в пакет</strong>
+        <ul>{program.included.map(item => <li key={item}><Check size={18}/>{item}</li>)}</ul>
+      </>}
       <div className="between">
-        <button className="link" onClick={()=>open({topic:program.title})}>Оставить заявку <ArrowRight/></button>
-        <a className="source" target="_blank" rel="noreferrer" href={program.url}>Сайт посольства <ArrowUpRight size={15}/></a>
+        {program.message
+          ? <a className="btn" href={'https://wa.me/' + tel.replace(/\D/g,'') + '?text=' + encodeURIComponent(program.message)} target="_blank" rel="noreferrer">{program.action} <ArrowUpRight/></a>
+          : <button className="link" onClick={()=>open({topic:program.title})}>Оставить заявку <ArrowRight/></button>}
       </div>
     </div>
   </article>
