@@ -1,0 +1,158 @@
+import React, { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { ArrowRight, ArrowUpRight, Banknote, Building2, Check, CircleUserRound, CreditCard,
+  MapPin, Menu, Phone, Plus, X } from 'lucide-react'
+import '@fontsource-variable/manrope'
+import './styles.scss'
+import { navigation, address, mapUrl, tel, phone, socials, programs, jobs, documents, reviews, faq } from './data'
+import { Calculator, Catalog, CityPhoto } from './Catalog'
+import LeadDialog from './LeadDialog'
+
+function Brand() {
+  return <a className="brand" href="#home">
+    <img src="/open-visa.svg" alt="" width="75" height="54"/>
+    <span><b>OPEN</b> VISA<small>VISA AGENCY • OPENING THE WORLD</small></span>
+  </a>
+}
+
+function Header() {
+  const [menu, setMenu] = useState(false)
+  return <header id="home">
+    <div className="container header">
+      <Brand/>
+      <nav className={menu ? 'visible' : ''}>{navigation.map(([id, label]) =>
+        <a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}</nav>
+      <a className="phone" href={tel}><Phone size={18} fill="currentColor"/>{phone}</a>
+      <button className="menu" aria-expanded={menu} aria-label="Меню" onClick={()=>setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
+    </div>
+  </header>
+}
+
+function Hero({ open }) {
+  return <>
+    <div className="hero">
+      <div className="container">
+        <a href={mapUrl} className="location"><MapPin size={18}/>{address}</a>
+        <h1>Оформление виз<br/>в Астане</h1>
+        <p>Поможем выбрать тип визы, собрать документы<br className="desktop"/> и подготовиться к подаче в консульство.</p>
+        <button className="btn gold" onClick={()=>open({topic:'Получить консультацию'})}>Получить консультацию <ArrowRight/></button>
+      </div>
+    </div>
+    <Calculator open={open}/>
+  </>
+}
+
+function Program({ program, open }) {
+  return <article className="program">
+    <CityPhoto photo={program.photo}/>
+    <div><h3>{program.title}</h3><p>{program.text}</p>
+      <div className="between">
+        <button className="link" onClick={()=>open({topic:program.title})}>Оставить заявку <ArrowRight/></button>
+        <a className="source" target="_blank" rel="noreferrer" href={program.url}>Сайт посольства <ArrowUpRight size={15}/></a>
+      </div>
+    </div>
+  </article>
+}
+
+function Services({ open }) {
+  return <div className="tint">
+    <section className="container section">
+      <h2>Гостевые и учебные визы</h2>
+      <div className="pair">{programs.map(item => <Program key={item.title} program={item} open={open}/>)}</div>
+      <article className="russia">
+        <div><h3>Получение визы для граждан РФ</h3>
+          <p>Планируете подать документы в Казахстане? Уточним, принимает ли выбранное консульство заявления в вашей ситуации и чем можно подтвердить проживание в стране.</p></div>
+        <button className="btn gold" onClick={()=>open({topic:'Консультация для граждан РФ'})}>Уточнить условия <ArrowRight/></button>
+      </article>
+    </section>
+  </div>
+}
+
+function Documents({ open }) {
+  return <section className="container section pair info">
+    <div id="documents">
+      <h2>Список документов</h2>
+      <p>Базовый список зависит от гражданства, страны и цели поездки.</p>
+      <ul>{documents.map(item=><li key={item}><Check size={19}/>{item}</li>)}</ul>
+      <button className="link" onClick={()=>open({topic:'Индивидуальный список документов'})}>Получить свой список <ArrowRight/></button>
+    </div>
+    <div id="payment">
+      <h2>Способы оплаты</h2>
+      {[[Banknote,'Наличными','В офисе центра'],[CreditCard,'Банковской картой','В офисе или онлайн'],[Building2,'По счёту','Для юридических лиц']].map(([Icon,title,text]) =>
+        <div className="pay" key={title}><Icon/><div><strong>{title}</strong>{text}</div></div>)}
+      <p className="note">Услуги переводчика оплачиваются отдельно. Стоимость перевода уточним по языку и объёму документов.</p>
+    </div>
+  </section>
+}
+
+function Vacancy({ title, description, open }) {
+  return <article className="vacancy">
+    <h3>{title}</h3><p>{description}</p>
+    <button className="link" onClick={()=>open({ topic:'Отклик · ' + title, job:true })}>Откликнуться <ArrowUpRight/></button>
+  </article>
+}
+
+function Jobs({ open }) {
+  return <div className="tint"><section id="jobs" className="container section">
+    <h2>Работа за границей</h2>
+    <p>Строительные вакансии. Укажите свой опыт в отклике, чтобы уточнить доступные страны, зарплату и условия проживания.</p>
+    <div className="vacancies">{jobs.map(([title,description])=>
+      <Vacancy key={title} title={title} description={description} open={open}/>)}</div>
+  </section></div>
+}
+
+function Reviews() {
+  return <section className="container section" id="reviews">
+    <h2>Отзывы клиентов</h2>
+    <p className="note">Примеры отзывов с вымышленными именами</p>
+    <div className="grid">{reviews.map(([name,country,text]) =>
+      <article className="review" key={name}><CircleUserRound size={36}/><div><strong>{name}</strong>{country}</div><p>{text}</p></article>)}</div>
+  </section>
+}
+
+function Questions({ open }) {
+  return <section className="container section questions">
+    <div><h2>Частые вопросы</h2>
+      <button className="link" onClick={()=>open({topic:'Вопрос специалисту'})}>Задать свой вопрос <ArrowRight/></button>
+    </div>
+    <div>{faq.map(([question,answer])=><details key={question}>
+      <summary>{question}<Plus/></summary><p>{answer}</p>
+    </details>)}</div>
+  </section>
+}
+
+function Contacts({ open }) {
+  return <footer id="contacts">
+    <div className="container section">
+      <div className="between">
+        <div><h2>Контакты</h2>
+          <a href={tel}><Phone/>{phone}</a>
+          <a href={mapUrl} target="_blank" rel="noreferrer"><MapPin/>{address}<ArrowUpRight size={17}/></a>
+          {socials.map(({label,href})=><a key={label} href={href}>{label}</a>)}
+        </div>
+        <button className="btn gold" onClick={()=>open({topic:'Заказать звонок'})}>Заказать звонок <ArrowRight/></button>
+      </div>
+      <div className="between bottom"><Brand/><small>Частный центр визового сопровождения. Решение о выдаче визы принимает консульство.</small></div>
+    </div>
+  </footer>
+}
+
+function App() {
+  const [lead, open] = useState(null)
+  return <>
+    <Header/>
+    <main>
+      <Hero open={open}/>
+      <Catalog open={open}/>
+      <Services open={open}/>
+      <Documents open={open}/>
+      <Jobs open={open}/>
+      <Reviews/>
+      <Questions open={open}/>
+    </main>
+    <Contacts open={open}/>
+    {lead && <LeadDialog lead={lead} close={()=>open(null)}/>}
+  </>
+}
+
+createRoot(document.getElementById('root')).render(<App/>)
