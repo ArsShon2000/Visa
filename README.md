@@ -26,7 +26,11 @@ npm.cmd run dev
 ## Содержимое
 
 - src/data.js — телефон, адрес, карта, ссылки socials, цены, программы, вакансии и отзывы. Перед публикацией подтвердите тарифы и способы оплаты, замените примеры отзывов и отметку в Reviews в src/main.jsx.
-- src/Catalog.jsx — калькулятор, фильтр и карточки стран. Индексы фото 0–5 соответствуют ячейкам public/cities.jpg слева направо по рядам.
+- src/Catalog.jsx — калькулятор, фильтр и карточки стран. Индексы 0–5 соответствуют public/cities.jpg, 6–39 идут по строкам public/destinations-0.jpg … public/destinations-3.jpg по девять на файл.
 - src/main.jsx — разделы сайта и компоненты Vacancy, Program, Brand.
 - public/open-visa.svg — векторная версия знака. Название и слоган набраны отдельно в Brand.
-- src/LeadDialog.jsx — общая форма. server.js — валидация, ограничение частоты заявок и почтовый транспорт.
+- src/LeadDialog.jsx — общая форма. api/leads.js — Express, валидация и SMTP. server.js запускает локальный сервер.
+
+## Vercel
+
+Импортируйте ветку main в корне репозитория. vercel.json задаёт Vite и dist. Обработчик /api/leads работает отдельно от статических файлов. Добавьте SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM и MAIL_TO в Environment Variables для Production и повторно разверните проект. Без них сайт доступен, но формы возвращают ошибку. Лимит запросов действует в пределах одного экземпляра функции.
