@@ -68,10 +68,10 @@ function Services({ open }) {
     <section className="container section">
       <h2>Гостевые и учебные визы</h2>
       <div className="pair">{programs.map(item => <Program key={item.title} program={item} open={open}/>)}</div>
-      <article className="russia">
-        <div><h3>Получение визы для граждан РФ</h3>
-          <p>Планируете подать документы в Казахстане? Уточним, принимает ли выбранное консульство заявления в вашей ситуации и чем можно подтвердить проживание в стране.</p></div>
-        <button className="btn gold" onClick={()=>open({topic:'Консультация для граждан РФ'})}>Уточнить условия <ArrowRight/></button>
+      <article className="russia" id="russia">
+        <div><h3>Визы для граждан РФ в Казахстане</h3>
+          <p>Оформляем визы для россиян с РВП или ВНЖ. Подберем страну, проверим документы для консульства и сопроводим на всех этапах подачи.</p></div>
+        <a className="btn gold" href={'https://wa.me/' + tel.replace(/\D/g, '') + '?text=' + encodeURIComponent('Здравствуйте! Хочу оставить заявку на оформление визы для гражданина РФ в Казахстане.')} target="_blank" rel="noreferrer">Оставить заявку <ArrowRight/></a>
       </article>
     </section>
   </div>
