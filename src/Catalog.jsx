@@ -27,7 +27,7 @@ export function Calculator({ open }) {
   function calculate(event) {
     event.preventDefault()
     const { goal, when } = Object.fromEntries(new FormData(event.currentTarget))
-    open({topic: 'Виза · ' + country, price: selected.price, details: goal + ' · ' + when})
+    open({country:selected, topic: 'Виза · ' + country, price: selected.price, details: goal + ' · ' + when})
   }
   return <form className="container calculator" onSubmit={calculate}>
     <Choice icon={MapPin} label="Страна назначения">
@@ -49,7 +49,7 @@ export function Calculator({ open }) {
 function CountryCard({ country, open }) {
   const {name, price, photo} = country
   return <button className="country picture"
-      onClick={() => open({topic: 'Виза · ' + name, price})}>
+      onClick={() => open({country, topic: 'Виза · ' + name, price})}>
     <CityPhoto photo={photo}/>
     <span><strong>{name}</strong>{price}</span><i><ArrowUpRight/></i>
   </button>
