@@ -4,7 +4,8 @@ import { ArrowRight, ArrowUpRight, Banknote, Building2, Check, CircleUserRound, 
   MapPin, Menu, Phone, Plus, X } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './styles.scss'
-import { navigation, address, mapUrl, tel, phone, socials, programs, jobs, documents, reviews, faq } from './data'
+import Blocks from './Blocks'
+import { home, applyContent, navigation, address, mapUrl, tel, phone, socials, programs, jobs, documents, reviews, faq } from './data'
 import { Calculator, Catalog, CityPhoto } from './Catalog'
 import Questionnaire from './Questionnaire'
 import LeadDialog from './LeadDialog'
@@ -37,8 +38,9 @@ function Hero({ open }) {
     <div className="hero">
       <div className="container">
         <a href={mapUrl} className="location"><MapPin size={18}/>{address}</a>
-        <h1>Оформление виз<br/>в Астане</h1>
-        <p>Поможем выбрать тип визы, собрать документы<br className="desktop"/> и подготовиться к подаче в консульство.</p>
+        <h1>{home.title}</h1>
+        <strong className="promise">{home.promise}<br/>{home.terms}</strong>
+        <p>{home.intro}</p>
         <button className="btn gold" onClick={()=>open({topic:'Получить консультацию'})}>Получить консультацию <ArrowRight/></button>
       </div>
     </div>
@@ -50,7 +52,7 @@ function Program({ program, open }) {
   return <article className="program">
     <CityPhoto photo={program.photo}/>
     <div><h3>{program.title}</h3><p>{program.text}</p>
-      {program.included && <>
+      {program.included?.length > 0 && <>
         <strong>Что входит в пакет</strong>
         <ul>{program.included.map(item => <li key={item}><Check size={18}/>{item}</li>)}</ul>
       </>}
@@ -70,7 +72,7 @@ function Services({ open }) {
       <div className="pair">{programs.map(item => <Program key={item.title} program={item} open={open}/>)}</div>
       <article className="russia" id="russia">
         <div><h3>Визы для граждан РФ в Казахстане</h3>
-          <p>Оформляем визы для россиян с РВП или ВНЖ. Подберем страну, проверим документы для консульства и сопроводим на всех этапах подачи.</p></div>
+          <p>{home.russia}</p></div>
         <a className="btn gold" href={'https://wa.me/' + tel.replace(/\D/g, '') + '?text=' + encodeURIComponent('Здравствуйте! Хочу оставить заявку на оформление визы для гражданина РФ в Казахстане.')} target="_blank" rel="noreferrer">Оставить заявку <ArrowRight/></a>
       </article>
     </section>
@@ -125,7 +127,7 @@ function Jobs() {
 function Reviews() {
   return <section className="container section" id="reviews">
     <h2>Отзывы клиентов</h2>
-    <p className="note">Отзывы об Италии и США — примеры с вымышленными именами.</p>
+    <p className="note">{home.reviewNote}</p>
     <div className="grid">{reviews.map(([name,country,text]) =>
       <article className="review" key={name}><CircleUserRound size={36}/><div><strong>{name}</strong>{country}</div><p>{text}</p></article>)}</div>
   </section>
@@ -149,7 +151,7 @@ function Contacts({ open }) {
         <div><h2>Контакты</h2>
           <a href={tel}><Phone/>{phone}</a>
           <a href={mapUrl} target="_blank" rel="noreferrer"><MapPin/>{address}<ArrowUpRight size={17}/></a>
-          {socials.map(({label,href})=><a key={label} href={href}>{label}</a>)}
+          {socials.map(({label,href})=><a key={label} target="_blank" rel="noreferrer" href={href}>{label} <ArrowUpRight size={16}/></a>)}
         </div>
         <button className="btn gold" onClick={()=>open({topic:'Заказать звонок'})}>Заказать звонок <ArrowRight/></button>
       </div>
@@ -164,11 +166,15 @@ function App() {
     <Header/>
     <main>
       <Hero open={open}/>
+      <Blocks type="services" open={open}/>
       <Catalog open={open}/>
+      <Blocks type="complex" open={open}/>
+      <Blocks type="business" open={open}/>
       <Services open={open}/>
       <Documents open={open}/>
       <Questionnaire/>
       <Jobs/>
+      <Blocks type="trust"/>
       <Reviews/>
       <Questions open={open}/>
     </main>
@@ -177,4 +183,13 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')).render(<App/>)
+const root = createRoot(document.getElementById('root'))
+if (location.hash === '#admin') {
+  import('./Admin').then(({default:Admin})=>root.render(<Admin/>))
+} else {
+  root.render(<App/>)
+  fetch('/api/leads?action=content').then(r=>r.ok?r.json():null).then(data=>{
+    if(data) { applyContent(data); root.render(<App/>) }
+  }).catch(()=>{})
+}
+
