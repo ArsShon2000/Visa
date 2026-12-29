@@ -155,7 +155,7 @@ function Contacts({ open }) {
         </div>
         <button className="btn gold" onClick={()=>open({topic:'Заказать звонок'})}>Заказать звонок <ArrowRight/></button>
       </div>
-      <div className="between bottom"><Brand/><small>Частный центр визового сопровождения. Решение о выдаче визы принимает консульство.</small></div>
+      <div className="between bottom"><Brand/><small>Визовый центр Open Visa</small></div>
     </div>
   </footer>
 }
