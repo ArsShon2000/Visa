@@ -121,6 +121,7 @@ footer { background:$navy; color:white;
   .section { padding-bottom:32px }
   a { margin-top:20px; width:fit-content; svg { color:$gold } }
   .bottom { border-top:1px solid #ffffff40; padding-top:26px; margin-top:50px; color:#c1cfda }
+  .bottom > small { font-size:clamp(20px,2.2vw,30px); line-height:1.25; font-weight:800; color:white }
   .brand { color:white; margin:0; img { background:white; border-radius:10px; padding:3px } }
 }
 body:has(dialog[open]) { overflow:hidden }
